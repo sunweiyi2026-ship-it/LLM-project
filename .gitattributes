@@ -3,3 +3,5 @@
 *.jpg binary
 *.safetensors binary
 /published/** -text
+*.zip binary
+/notebooks/GenQA_Colab_Full_Run.ipynb -text

@@ -1,0 +1,129 @@
+{
+  "status": "verified",
+  "training_or_inference_rerun": false,
+  "old_source": "published/seed17_epoch2",
+  "new_source": "published/search_winner/handoff.zip",
+  "old_adapter_sha256": "c2e7a43bb695da3903c5406cab4bf6b22cd3d196ab488a2ec3c3588f0f925cac",
+  "new_adapter_sha256": "73096602099a143c4890e6e8ed2a3a483feb916974255c3726baaf4d98cf3e4b",
+  "comparison_validity": {
+    "all_three_data_splits_identical": true,
+    "same_base_revision": true,
+    "same_prompt": true,
+    "same_evaluation_settings": true,
+    "old_weight_identical_to_current_notebook_original_lora": true
+  },
+  "configuration": {
+    "old": {
+      "learning_rate": 0.0002,
+      "effective_batch": 16,
+      "epochs": 2,
+      "seed": 17,
+      "input_tokens": 939880
+    },
+    "new": {
+      "learning_rate": 0.0004,
+      "effective_batch": 8,
+      "epochs": 2,
+      "seed": 17,
+      "input_tokens": 939880
+    }
+  },
+  "test": {
+    "old": {
+      "n": 900,
+      "em": 77.11111111111111,
+      "f1": 86.12603384257083,
+      "exact_n": 694,
+      "mean_output_tokens": 6.028888888888889
+    },
+    "new": {
+      "n": 900,
+      "em": 78.44444444444444,
+      "f1": 87.07559571225833,
+      "exact_n": 706,
+      "mean_output_tokens": 6.068888888888889
+    }
+  },
+  "delta_percentage_points": {
+    "em": 1.3333333333333286,
+    "f1": 0.9495618696874999
+  },
+  "same_raw_answers": 697,
+  "same_normalized_answers": 716,
+  "f1_improved_questions": 70,
+  "f1_worsened_questions": 61,
+  "transitions": {
+    "exact_retained": 651,
+    "lost_exact": 43,
+    "became_exact_other": 40,
+    "nonexact_same_normalized_text": 106,
+    "nonexact_f1_decreased": 18,
+    "nonexact_f1_increased": 15,
+    "became_exact_from_extra_span": 15,
+    "nonexact_equal_f1_changed_text": 12
+  },
+  "paired_article_bootstrap": {
+    "unit": "article_title",
+    "n_articles": 45,
+    "article_question_counts": {
+      "1973_oil_crisis": 20,
+      "Amazon_rainforest": 20,
+      "American_Broadcasting_Company": 20,
+      "Apollo_program": 20,
+      "Black_Death": 20,
+      "Chloroplast": 20,
+      "Civil_disobedience": 20,
+      "Computational_complexity_theory": 20,
+      "Construction": 20,
+      "Ctenophora": 20,
+      "Doctor_Who": 20,
+      "Economic_inequality": 20,
+      "European_Union_law": 20,
+      "Force": 20,
+      "French_and_Indian_War": 20,
+      "Fresno,_California": 20,
+      "Genghis_Khan": 20,
+      "Geology": 20,
+      "Harvard_University": 20,
+      "Huguenot": 20,
+      "Immune_system": 20,
+      "Imperialism": 20,
+      "Intergovernmental_Panel_on_Climate_Change": 20,
+      "Islamism": 20,
+      "Jacksonville,_Florida": 20,
+      "Kenya": 20,
+      "Martin_Luther": 20,
+      "Newcastle_upon_Tyne": 20,
+      "Nikola_Tesla": 20,
+      "Normans": 20,
+      "Oxygen": 20,
+      "Packet_switching": 20,
+      "Pharmacy": 20,
+      "Prime_number": 20,
+      "Private_school": 20,
+      "Rhine": 20,
+      "Scottish_Parliament": 20,
+      "Sky_(United_Kingdom)": 20,
+      "Steam_engine": 20,
+      "Teacher": 20,
+      "United_Methodist_Church": 20,
+      "University_of_Chicago": 20,
+      "Victoria_(Australia)": 20,
+      "Victoria_and_Albert_Museum": 20,
+      "Warsaw": 20
+    },
+    "seed": 42,
+    "repetitions": 2000,
+    "method": "paired cluster percentile bootstrap, question-weighted",
+    "delta_em_ci95_pp": [
+      -0.6666666666666666,
+      3.3333333333333335
+    ],
+    "delta_f1_ci95_pp": [
+      -0.35430533060704245,
+      2.2152846876499113
+    ],
+    "scope": "Fixed-trained-model test article sampling only; excludes training-seed and hyperparameter-selection uncertainty; not a new blind test."
+  },
+  "interpretation": "Small point-estimate gain; F1 CI includes zero, not proof of stable superiority. Both adapters can be loaded without retraining. Inference experiments need new predictions after replacing weights."
+}

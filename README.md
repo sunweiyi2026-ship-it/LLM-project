@@ -2,7 +2,50 @@
 
 从公开原料重新构建 SQuAD 1.1 生成式问答实验：下载数据 → 清洗、查重与文章划分 → Qwen3-0.6B baseline → 固定 3-shot prompting → LoRA → 本次运行报告。
 
-可以选择**从头运行**，也可以**直接使用已发布的 epoch 2 权重和结果**。`run` 总是重新计算；`published/seed17_epoch2` 单独保存一次完整运行的记录，不会冒充你本机的新结果。
+可以选择**从头运行全部实验**，也可以**直接加载现成 adapter**。下面先给出同学接入入口；原配置两轮权重和新增的搜索赢家分开保存，每次重新评测都写入新的结果目录。
+
+<!-- search-winner-quickstart -->
+## 不训练，直接加载最佳 adapter（同学从这里开始）
+
+**无需重新训练或重新搜索。** 在 Colab 打开下面的 Notebook，选择 GPU，跳到文末 **“同学接入：加载现有最佳 adapter”**。**不要点击“全部运行”**，否则会启动前面的完整实验和搜索。
+
+- **[在 Google Colab 打开 Notebook](https://colab.research.google.com/github/sunweiyi2026-ship-it/LLM-project/blob/main/notebooks/GenQA_Colab_Full_Run.ipynb)** · [在 GitHub 查看](notebooks/GenQA_Colab_Full_Run.ipynb)
+- **[下载最佳 adapter 交接包 handoff.zip（约 21 MB）](https://github.com/sunweiyi2026-ship-it/LLM-project/raw/refs/heads/main/published/search_winner/handoff.zip)**
+- [交接包说明与校验信息](published/search_winner/README.md) · [旧版和新版的对比](published/search_winner/comparison.md)
+
+| 运行单元 | 做什么 |
+|---|---|
+| **A** | 上传上面的 `handoff.zip`，校验文件并安装固定依赖。不要上传整个仓库 ZIP 或只上传两个 adapter 文件。 |
+| **B** | 加载固定版本 Qwen3-0.6B 底座和现成最佳 adapter；首次约下载 1.5 GB 底座，不训练。 |
+| **C：推理同学** | 用 `predict_answer(context, question)` 直接问答；在 `inference_model` 接入优化模型。设 `RUN_FIXED_TEST=True` 才会重新预测固定的 900 题测试集。 |
+| **D：泛化同学** | 先运行 A、B、C，再上传新数据 JSONL，设 `RUN_GENERALIZATION=True`。中文注释已说明格式和评测接口。 |
+| **E** | 下载本次预测、EM/F1、运行配置与效率统计。 |
+
+泛化数据每行一题，`answers` 必须是非空字符串列表，例如：
+
+```json
+{"id":"external-001","context":"The meeting took place in Berlin.","question":"Where did the meeting take place?","answers":["Berlin"],"dataset":"external_qa","article_title":"article-001"}
+```
+
+每位同学的 Colab 运行时独立，各自上传同一交接包即可；不依赖作者电脑的文件。已有图表是保存的实验记录，运行 C/D 才产生这次的新预测。更换 adapter 后不必重新训练，但重新报告精度或速度时需要使用该 adapter 重新推理，不能混用旧权重的指标。
+
+### 这份“最佳”与原来的两轮 adapter 有什么不同？
+
+它是本次有限网格中**按验证集选出的赢家**，不是连续空间全局最优。两版都用同一 Qwen 底座、相同 2,048 条训练数据、两轮、939,880 input tokens 和 seed 17；学习率由 `2e-4` 改为 `4e-4`，有效 batch 由 `16` 改为 `8`，搜索轨迹采用按 token 进度的学习率调度。
+
+| 版本 | Test EM | Test F1 | 位置 |
+|---|---:|---:|---|
+| 原发布 epoch 2 | 77.11% | 86.13% | `published/seed17_epoch2/`，原入口继续可用 |
+| 搜索赢家 | 78.44% | 87.08% | `published/search_winner/handoff.zip`，用上方 Colab 入口 |
+
+同一批900题，新版净多完全答对12题；F1差约+0.95个百分点，按45篇文章配对 bootstrap 的95%区间为 **[-0.354, +2.215]**，包含0。因此属于小幅点估计提升，不能宣称稳定或大幅优于旧版。两版都保留，便于已有工作继续使用原版和后续按版本对照。
+
+完整运行与搜索结果已经保存在 Notebook；独立加载入口已在本地 GPU 用小样本验证，未在 Colab GPU 实测。历史日志中的本机路径只用于追溯，不参与加载。底座与权重哈希、固定数据和验证范围见交接包说明。
+
+想从头重跑全部 baseline、prompting、LoRA 和联合搜索：使用上面的 Colab Notebook，从第一个单元开始，保持 `MODE="rerun"`、`RUN_SEARCH=True`；这会耗时数小时。下方本地 CLI 的 `genqa run` 运行原配置三条主线，不包含联合搜索。
+<!-- /search-winner-quickstart -->
+
+
 
 ## 安装与运行
 
@@ -28,7 +71,9 @@ python -m genqa run --config configs/experiment.json
 
 `run` 包含数据准备，并为本次预测、训练和报告创建新的 `runs/<运行ID>/`。原料与模型缓存可以复用；模型从固定底座新建 LoRA，不续训旧 adapter，不复用历史预测。
 
-## 直接使用已训练模型
+## 直接使用原配置两轮模型（旧版入口保留）
+
+本节 `genqa pretrained` 继续加载 `published/seed17_epoch2`；要用新搜索赢家，请使用上方 Colab 入口或[赢家包的本地加载说明](published/search_winner/README.md)。
 
 克隆项目后，`published/seed17_epoch2/` 中包含普通 Git 文件：epoch 2 LoRA 权重、配置、固定的 train/validation/test、提示词、三种方法的逐题预测、指标、训练日志和结果图。不需要 Git LFS，也不需要作者电脑的文件。
 

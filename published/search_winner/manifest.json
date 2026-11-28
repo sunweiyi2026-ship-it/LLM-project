@@ -1,0 +1,48 @@
+{
+  "kind": "validation_selected_search_winner",
+  "source_run": "20261126T223810_168521Z",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "base_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "adapter_sha256": "73096602099a143c4890e6e8ed2a3a483feb916974255c3726baaf4d98cf3e4b",
+  "training_required": false,
+  "cloud_gpu_tested": false,
+  "notebook_preserved_prior_executed_cells": 30,
+  "standalone_unexecuted_code_cells": 5,
+  "files": {
+    "notebooks/GenQA_Colab_Full_Run.ipynb": {
+      "bytes": 1513054,
+      "sha256": "26244e82e14714e2d61f938c5a382fe6466cd6e107781883159026cd99a885e9",
+      "git_blob_sha": "183a13eadccd56a587b0806998dba6576a186570"
+    },
+    "published/search_winner/handoff.zip": {
+      "bytes": 21121566,
+      "sha256": "e49ed288f6eeb2579d86db678f8da5a5e50f5631db720c2424b72270eb21d089",
+      "git_blob_sha": "08c5330c8d55a8c3a4cc2029bc9f079063a35fb1"
+    },
+    "published/search_winner/README.md": {
+      "bytes": 2558,
+      "sha256": "20427d8a6b11d76616d7440c3e4660df097fb37c5baa4c1f5fb10e2e0d31c4b3",
+      "git_blob_sha": "70f8726cbf54616997a1e9d849a88d277597e520"
+    },
+    "published/search_winner/comparison.md": {
+      "bytes": 1886,
+      "sha256": "169884af735c8910b5bf00b287d0f3ac049bf4317f8bd84a8731f0840eccc383",
+      "git_blob_sha": "2cc5a8891c80e278154a3dc7be7b8083a0a5a788"
+    },
+    "published/search_winner/comparison.json": {
+      "bytes": 3969,
+      "sha256": "45d8da181726e35a2d9db7cbaff9161ee8a9345b7422f4e02010cfd14fac9c30",
+      "git_blob_sha": "a3fb201d54c4f944a21007ed1e6a7bde920b8c09"
+    },
+    "published/search_winner/comparison_answers.csv": {
+      "bytes": 276358,
+      "sha256": "501d2bd605ce76f82cc0057c31f8450c5af9f946c4ea693c3e666d837638d109",
+      "git_blob_sha": "af69b4935fc8294d4f2a9c5d76a314efd2a5c52a"
+    },
+    "validation/search_winner_loader.json": {
+      "bytes": 3431,
+      "sha256": "8a969d8e32b604574560257149a4805dd2974bd3061840a770fa51b687b5bec3",
+      "git_blob_sha": "ba531f4160fb1ac706ab1f51a9216af7abe8b41f"
+    }
+  }
+}
